@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generate crosswords, Sudoku puzzles, and word searches with Puzzle Club.">
+  <title>Puzzle Club — Generator Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <a class="brand" href="./index.html" aria-label="Puzzle Club home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="28" height="28" rx="2"></rect>
+          <path d="M11 2v28M21 2v28M2 11h28M2 21h28"></path>
+          <rect class="brand-mark-fill" x="11" y="11" width="10" height="10"></rect>
+        </svg>
+        <span>Puzzle Club</span>
+      </a>
+      <p class="masthead-note">A small collection of puzzle generators</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-heading">
+          <p class="eyebrow"><span>The puzzle index</span><span>Vol. 01</span></p>
+          <h1 id="page-title">Pick a puzzle.<br> <em>Make it yours.</em></h1>
+        </div>
+        <div class="hero-aside">
+          <p>Choose a generator to create a puzzle.<br> Each one is ready when you are.</p>
+          <div class="hero-note" aria-hidden="true">
+            <span class="note-line"></span>
+            <span>Generate · play · print</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="generator-grid" aria-label="Puzzle generators">
+        <a class="card-anchor" href="./CrosswordGenerator/index.html" aria-label="Crossword Generator">
+          <article class="generator-card generator-card--crossword">
+            <div class="card-media media" aria-hidden="true">
+              <svg viewBox="0 0 240 150" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="40" y="10" width="160" height="128"></rect>
+                  <path d="M72 10v128M104 10v128M136 10v128M168 10v128M40 42h160M40 74h160M40 106h160"></path>
+                </g>
+                <g fill="currentColor">
+                  <rect x="72" y="10" width="32" height="32"></rect>
+                  <rect x="136" y="42" width="32" height="32"></rect>
+                  <rect x="40" y="74" width="32" height="32"></rect>
+                  <rect x="168" y="106" width="32" height="32"></rect>
+                </g>
+                <g fill="currentColor" font-family="monospace" font-size="15" text-anchor="middle">
+                  <text x="56" y="32">W</text><text x="88" y="64">O</text><text x="120" y="32">R</text>
+                  <text x="152" y="96">D</text><text x="184" y="64">S</text><text x="56" y="128">P</text>
+                  <text x="120" y="128">L</text><text x="184" y="32">A</text><text x="88" y="96">Y</text>
+                </g>
+              </svg>
+            </div>
+            <header class="card-header">
+              <p class="card-kicker">01 / words &amp; clues</p>
+              <h2>Crossword Generator</h2>
+            </header>
+            <p class="card-description">Design a symmetric grid and fill it with words, clues, and definitions.</p>
+            <footer class="card-footer">
+              <span class="button-face">Generate a crossword <span aria-hidden="true">↗</span></span>
+              <span class="card-tag">15 × 15</span>
+            </footer>
+          </article>
+        </a>
+
+        <a class="card-anchor" href="./SudokuGenerator/index.html" aria-label="Sudoku Generator">
+          <article class="generator-card generator-card--sudoku">
+            <div class="card-media media" aria-hidden="true">
+              <svg viewBox="0 0 240 150" focusable="false">
+                <g fill="none" stroke="currentColor">
+                  <rect x="65" y="5" width="110" height="140" stroke-width="2"></rect>
+                  <path d="M101.67 5v140M138.33 5v140M65 51.67h110M65 98.33h110" stroke-width="1.5"></path>
+                  <path d="M65 5h110v140H65zM101.67 5v140M138.33 5v140M65 51.67h110M65 98.33h110" stroke-width="4"></path>
+                </g>
+                <g fill="currentColor" font-family="monospace" font-size="22" text-anchor="middle">
+                  <text x="83" y="37">5</text><text x="120" y="37">3</text><text x="156" y="37">7</text>
+                  <text x="83" y="84">9</text><text x="120" y="84">1</text><text x="156" y="84">6</text>
+                  <text x="83" y="130">2</text><text x="120" y="130">8</text><text x="156" y="130">4</text>
+                </g>
+              </svg>
+            </div>
+            <header class="card-header">
+              <p class="card-kicker">02 / numbers &amp; logic</p>
+              <h2>Sudoku Generator</h2>
+            </header>
+            <p class="card-description">Generate a Sudoku puzzle, choose your grid size, and reveal answers when you need them.</p>
+            <footer class="card-footer">
+              <span class="button-face">Start a Sudoku <span aria-hidden="true">↗</span></span>
+              <span class="card-tag">4–25 grid</span>
+            </footer>
+          </article>
+        </a>
+
+        <a class="card-anchor" href="./WordSearchGenerator/index.html" aria-label="Word Search Generator">
+          <article class="generator-card generator-card--word-search">
+            <div class="card-media media" aria-hidden="true">
+              <svg viewBox="0 0 240 150" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45">
+                  <rect x="40" y="5" width="160" height="140"></rect>
+                  <path d="M72 5v140M104 5v140M136 5v140M168 5v140M40 33h160M40 61h160M40 89h160M40 117h160"></path>
+                </g>
+                <g fill="currentColor" font-family="monospace" font-size="17" text-anchor="middle">
+                  <text x="56" y="27">C</text><text x="88" y="27">A</text><text x="120" y="27">T</text><text x="152" y="27">S</text><text x="184" y="27">P</text>
+                  <text x="56" y="55">L</text><text x="88" y="55">A</text><text x="120" y="55">Y</text><text x="152" y="55">B</text><text x="184" y="55">E</text>
+                  <text x="56" y="83">M</text><text x="88" y="83">O</text><text x="120" y="83">N</text><text x="152" y="83">D</text><text x="184" y="83">R</text>
+                  <text x="56" y="111">E</text><text x="88" y="111">A</text><text x="120" y="111">R</text><text x="152" y="111">T</text><text x="184" y="111">H</text>
+                  <text x="56" y="139">P</text><text x="88" y="139">L</text><text x="120" y="139">A</text><text x="152" y="139">Y</text><text x="184" y="139">S</text>
+                </g>
+                <path d="M48 132L192 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".8"></path>
+              </svg>
+            </div>
+            <header class="card-header">
+              <p class="card-kicker">03 / letters &amp; themes</p>
+              <h2>Word Search Generator</h2>
+            </header>
+            <p class="card-description">Generate a word search, choose a theme and grid size, and find words in every direction.</p>
+            <footer class="card-footer">
+              <span class="button-face">Generate a word search <span aria-hidden="true">↗</span></span>
+              <span class="card-tag">8 themes</span>
+            </footer>
+          </article>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Puzzle Club</span>
+      <span>Crosswords, Sudoku, and word searches.</span>
+    </footer>
+  </div>
+</body>
+</html>

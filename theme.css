@@ -1,0 +1,267 @@
+:root {
+  color-scheme: light;
+
+  /* Natural Zen palette from DESIGN.md. */
+  --color-primary: #315C4A;
+  --color-on-primary: #F7F5EC;
+  --color-secondary: #A8B9A6;
+  --color-on-secondary: #173C32;
+  --color-tertiary: #D59A7B;
+  --color-on-tertiary: #2E241E;
+  --color-neutral: #F4F1E8;
+  --color-surface: #FCFBF7;
+  --color-surface-muted: #E8EEE6;
+  --color-on-surface: #243B32;
+  --color-on-surface-muted: #52665B;
+  --color-accent: #D6A84F;
+  --color-on-accent: #2E2A1F;
+  --color-error: #A44A3F;
+  --color-on-error: #FFF8F2;
+  /* Derived aliases stay within the Natural Zen palette. */
+  --color-error-text: var(--color-error);
+  --color-border: var(--color-on-surface-muted);
+  --color-primary-dark: var(--color-on-secondary);
+
+  --font-display: "Lora", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Nunito Sans", "Avenir Next", "Trebuchet MS", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --font-size-display: 4rem;
+  --font-size-headline-lg: 2rem;
+  --font-size-headline-md: 1.5rem;
+  --font-size-body-lg: 1.125rem;
+  --font-size-body-md: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-label-lg: 1rem;
+  --font-size-label-md: 0.875rem;
+  --font-size-label-sm: 0.75rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2.5rem;
+  --spacing-xxl: 4rem;
+  --page-margin: 2rem;
+  --content-max: 75rem;
+
+  --shadow-soft: 0 0.75rem 2rem rgb(36 59 50 / 8%);
+  --shadow-hover: 0 1rem 2.5rem rgb(36 59 50 / 12%);
+  --motion-state: 160ms;
+  --motion-enter: 320ms;
+  --motion-exit: 180ms;
+  --motion-enter-timing: cubic-bezier(0.2, 0, 0, 1);
+  --motion-exit-timing: cubic-bezier(0.4, 0, 1, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-inline-size: 320px;
+  background: var(--color-neutral);
+}
+
+body {
+  margin: 0;
+  color: var(--color-on-surface);
+  background: var(--color-neutral);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+:where(button) {
+  min-block-size: 3rem;
+  padding: 0 var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+:where(input:not([type="checkbox"]):not([type="range"]), select) {
+  min-block-size: 3rem;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+}
+
+:where(input[type="checkbox"], input[type="range"]) {
+  accent-color: var(--color-primary);
+}
+
+/* Shared app shell for the three generators. */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  inline-size: min(calc(100% - var(--page-margin) - var(--page-margin)), var(--content-max));
+  margin-inline: auto;
+  padding-block: var(--spacing-lg);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-body);
+  font-size: var(--font-size-label-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.app-brand svg {
+  inline-size: 2rem;
+  block-size: 2rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-brand .brand-fill {
+  fill: var(--color-tertiary);
+  stroke: none;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral);
+}
+
+.app-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3rem;
+  padding: 0 var(--spacing-md);
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface);
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background-color var(--motion-state) ease-out, color var(--motion-state) ease-out;
+}
+
+.app-nav a:hover {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.app-nav a[aria-current="page"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.app-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-headline-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.app-main {
+  inline-size: min(calc(100% - var(--page-margin) - var(--page-margin)), var(--content-max));
+  margin-inline: auto;
+  padding-block: var(--spacing-xl) var(--spacing-xxl);
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --page-margin: 1rem;
+  }
+
+  .app-header {
+    align-items: flex-start;
+  }
+
+  .app-nav {
+    inline-size: 100%;
+    padding: var(--spacing-xs);
+  }
+
+  .app-nav a {
+    flex: 1 1 auto;
+    padding-inline: 0.5rem;
+  }
+
+  .app-main {
+    inline-size: calc(100% - var(--page-margin) - var(--page-margin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --shadow-soft: none;
+    --shadow-hover: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crossword Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../print.css">
+</head>
+<body>
+<header class="app-header no-print">
+  <a class="app-brand" href="../index.html" aria-label="Puzzle Club home">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="28" height="28" rx="8"></rect>
+      <path d="M11 2v28M21 2v28M2 11h28M2 21h28"></path>
+      <rect class="brand-fill" x="11" y="11" width="10" height="10"></rect>
+    </svg>
+    <span>Puzzle Club</span>
+  </a>
+  <nav class="app-nav" aria-label="Puzzle generators">
+    <a href="../CrosswordGenerator/index.html" aria-label="Crossword Generator" aria-current="page">Crossword</a>
+    <a href="../SudokuGenerator/index.html" aria-label="Sudoku Generator">Sudoku</a>
+    <a href="../WordSearchGenerator/index.html" aria-label="Word Search Generator">Word search</a>
+  </nav>
+</header>
+
+<div id="appUI">
+  <h1>Crossword Generator</h1>
+  <div class="subtitle">Generate a symmetric crossword puzzle with words and clues from a built-in dictionary.</div>
+
+  <div id="settings">
+    <div class="field">
+      <label for="gridSize" title="Grid dimensions. 15 × 15 is the standard puzzle size; 13 × 13 is harder to fill; 11 × 11 is a quick puzzle.">Grid size</label>
+      <select id="gridSize">
+        <option value="11">11 × 11 (quick)</option>
+        <option value="13">13 × 13 (harder fill)</option>
+        <option value="15" selected>15 × 15 (standard)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="timeBudget" title="Total time the generator may spend building the puzzle. A larger time limit can help with larger grids.">Time limit (seconds)</label>
+      <input type="number" id="timeBudget" min="5" max="600" step="5" value="120">
+    </div>
+    <div class="field diff-field">
+      <label for="difficulty" title="Easy: common everyday words only. Medium: adds countries, celebrities, capitals, holidays, historical figures and mid-rarity uncommon words. Hardest: also adds scientific/technical terms and long, obscure vocabulary.">Difficulty</label>
+      <input type="range" id="difficulty" min="0" max="2" step="1" value="1" aria-valuetext="Medium">
+      <div class="diff-scale" id="difficultyScale">
+        <span data-v="0">Easy</span><span data-v="1" class="active">Medium</span><span data-v="2">Hardest</span>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="showAnswers"> Show answers on screen</label>
+    <label class="check"><input type="checkbox" id="answerKey"> Answer key in printout</label>
+    <button id="generateBtn">Generate a crossword</button>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <div id="loading" hidden>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+         aria-valuenow="0" aria-label="Puzzle generation progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div id="puzzleArea" hidden>
+    <div>
+      <div id="grid"></div>
+      <div id="skipNote"></div>
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="print-mode-button" class="secondary print-mode-button" type="button" aria-controls="printView" aria-expanded="false">Printer-friendly version</button>
+        <button id="toggleAnswersBtn" class="secondary">Show answers</button>
+      </div>
+    </div>
+    <div id="clues"></div>
+  </div>
+</div>
+
+<div id="printToolbar" class="print-toolbar" role="group" aria-label="Print actions" hidden>
+  <button id="print" type="button" class="print-action">Print</button>
+  <button id="back-to-editor" type="button" class="print-action secondary">Back to editor</button>
+</div>
+
+<div id="printView"></div>
+
+  <!-- Clue definitions: over HTTP, script.js byte-range-slices just the
+       glosses a puzzle uses out of definitions.bin (see definitions-index.bin);
+       chunks/def-<letter>.js is the file:// fallback. Neither blocks page load. -->
+  <script src="dictionary.js"></script>
+  <script src="abbreviations.js"></script>
+  <script src="difficulty.js"></script>
+  <script src="lattice.js"></script>
+  <!-- worker-bundle.js (~1.7 MB, dictionary + difficulty inlined for the
+       file:// Blob-worker fallback) is lazy-loaded by script.js only when
+       needed, so it never costs page-load time. -->
+  <script src="script.js"></script>
+</body>
+</html>

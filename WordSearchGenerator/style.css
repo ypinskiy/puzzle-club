@@ -1,0 +1,356 @@
+:root {
+  --bg: var(--color-neutral);
+  --panel: var(--color-surface);
+  --ink: var(--color-on-surface);
+  --muted: var(--color-on-surface-muted);
+  --accent: var(--color-primary);
+  --accent-dark: var(--color-primary-dark);
+  --cell-border: var(--color-border);
+  --highlight: var(--color-accent);
+  --highlight-ink: var(--color-on-accent);
+  --shadow: var(--shadow-soft);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.page-heading {
+  inline-size: min(calc(100% - var(--page-margin) - var(--page-margin)), var(--content-max));
+  max-width: none;
+  margin: 0 auto;
+  padding: var(--spacing-xl) 0 0;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-headline-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+main {
+  inline-size: min(calc(100% - var(--page-margin) - var(--page-margin)), var(--content-max));
+  max-width: none;
+  margin: 0 auto;
+  padding: var(--spacing-lg) 0 var(--spacing-xxl);
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.control label {
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.control-check label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 3rem;
+  font-size: var(--font-size-body-md);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
+  color: var(--ink);
+  padding: 0;
+  cursor: pointer;
+}
+
+.control-check input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+select {
+  font-size: var(--font-size-body-md);
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--ink);
+  min-width: 11rem;
+}
+
+.btn {
+  font-size: var(--font-size-label-md);
+  padding: 0 var(--spacing-md);
+  min-block-size: 3rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--motion-state) ease-out, color var(--motion-state) ease-out;
+}
+
+.btn:hover {
+  background: var(--color-surface-muted);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.controls .control:last-child {
+  flex-direction: row;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+/* ---------- Puzzle ---------- */
+.puzzle {
+  background: var(--panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.puzzle-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: var(--font-size-headline-md);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.grid-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  justify-content: safe center;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.grid {
+  display: grid;
+  flex: 0 0 auto;
+  inline-size: max-content;
+  align-items: start;
+  grid-auto-rows: var(--cell-size, 2rem);
+  gap: 0;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--panel);
+  user-select: none;
+}
+
+.grid .cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--cell-border);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1;
+  min-width: 0;
+  min-height: 0;
+  text-transform: uppercase;
+  aspect-ratio: 1 / 1;
+  transition: background-color var(--motion-state) ease-out, color var(--motion-state) ease-out;
+}
+
+.grid .cell.highlight {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+/* ---------- Word list ---------- */
+.wordlist-section {
+  margin-top: 24px;
+}
+
+.wordlist-section h3 {
+  margin: 0 0 0.6rem;
+  font-size: var(--font-size-label-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.word-count {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.word-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  columns: 3;
+}
+
+.word-list li {
+  font-size: 1rem;
+  padding: 0.15rem 0.3rem;
+  border-radius: var(--radius-sm);
+  cursor: default;
+  break-inside: avoid;
+}
+
+.word-list li:hover {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .controls .control:last-child {
+    margin-left: 0;
+  }
+
+  .word-list {
+    columns: 2;
+  }
+}
+
+@media (max-width: 30rem) {
+  .page-heading,
+  main {
+    padding-inline: 0;
+  }
+
+  .controls,
+  .puzzle {
+    padding: 16px;
+  }
+
+  .controls .control:last-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls .control:last-child .btn {
+    inline-size: 100%;
+  }
+
+  .word-list {
+    columns: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active {
+    transform: translateY(1px);
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    inline-size: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .puzzle {
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .puzzle-title {
+    display: block !important;
+    font-size: 16pt;
+    text-align: center;
+    margin-bottom: 14pt;
+  }
+
+  .grid {
+    border-width: 1.5pt;
+    margin: 0 auto;
+    width: auto;
+  }
+
+  .grid .cell {
+    border: 0.5pt solid #000;
+    color: #000;
+    background: #fff;
+  }
+
+  .grid .cell.highlight {
+    background: transparent;
+    color: #000;
+  }
+
+  .wordlist-section {
+    margin-top: 18pt;
+  }
+
+  .wordlist-section h3 {
+    color: #000;
+  }
+
+  .word-list li {
+    font-size: 11pt;
+  }
+
+  @page {
+    margin: 1.5cm;
+  }
+}
